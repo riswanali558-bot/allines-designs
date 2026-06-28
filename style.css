@@ -1,12 +1,12 @@
 /* ==========================================================================
-   1. PREMIUM ORGANIC LUXURY PALETTE & VARIABLES
+   1. PREMIUM PALETTE & VARIABLES
    ========================================================================== */
 :root {
-    --bg-color: #0c0b0a;          /* Deep, rich espresso-tinted dark charcoal */
-    --card-bg: #131210;           /* Soft, warm dark tone for structural depth */
-    --accent-color: #f5f2eb;      /* The exact luxurious cream/bone white from your logo */
-    --text-primary: #f5f2eb;      /* High-contrast cream for pristine layout readability */
-    --text-secondary: #968f85;    /* Sophisticated muted taupe for secondary descriptions */
+    --bg-color: #0c0b0a;          
+    --card-bg: #131210;           
+    --accent-color: #f5f2eb;      
+    --text-primary: #f5f2eb;      
+    --text-secondary: #968f85;    
     --subtle-border: rgba(245, 242, 235, 0.06);
 }
 
@@ -55,7 +55,7 @@ body::-webkit-scrollbar-thumb:hover {
 }
 
 /* ==========================================================================
-   3. DESIGN TOOLS BACKGROUND LAYER & AMBIENT GLOWS
+   3. DESIGN LAYER & AMBIENT EFFECTS
    ========================================================================== */
 .tools-bg-container {
     position: absolute;
@@ -72,7 +72,7 @@ body::-webkit-scrollbar-thumb:hover {
     position: absolute;
     font-size: 5rem;
     color: var(--text-secondary);
-    opacity: 0; /* Managed strictly by intersection observer script */
+    opacity: 0; 
     pointer-events: none;
 }
 
@@ -99,7 +99,7 @@ body::-webkit-scrollbar-thumb:hover {
 }
 
 /* ==========================================================================
-   4. NAVIGATION BAR WITH ADAPTIVE LOGO MATRIX
+   4. NAVIGATION MATRIX WITH COMPANY TYPOGRAPHY
    ========================================================================== */
 nav {
     display: flex;
@@ -119,23 +119,37 @@ nav {
     display: flex;
     align-items: center;
     text-decoration: none;
+    gap: 0.9rem; 
 }
 
 .brand-logo {
-    height: 48px;
+    height: 44px;
     width: auto;
     opacity: 0;
-    
-    /* Auto-tune dark logo asset to fit perfectly over modern luxury tones */
     filter: invert(1) brightness(0.95) contrast(1.05);
-    
     animation: logoEntrance 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     animation-delay: 0.2s;
     transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.brand-logo:hover {
-    transform: scale(1.06);
+.brand-name {
+    color: var(--text-primary);
+    font-size: 1.05rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 3px; 
+    opacity: 0;
+    animation: logoEntrance 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: 0.3s;
+    transition: color 0.4s ease;
+}
+
+.logo-container:hover .brand-logo {
+    transform: scale(1.05);
+}
+
+.logo-container:hover .brand-name {
+    color: var(--text-secondary);
 }
 
 .nav-links {
@@ -158,7 +172,7 @@ nav {
 }
 
 /* ==========================================================================
-   5. HERO ARCHITECTURE & INDUSTRIAL LABELS
+   5. HERO ARCHITECTURE
    ========================================================================== */
 .hero {
     height: 100vh;
@@ -212,7 +226,7 @@ nav {
 }
 
 /* ==========================================================================
-   6. ACTIONS & TYPOGRAPHIC BUTTON MATRICES
+   6. ACTIONS & BUTTON MATRICES
    ========================================================================== */
 .btn {
     padding: 1rem 2.5rem;
@@ -251,7 +265,7 @@ nav {
 }
 
 /* ==========================================================================
-   7. SERVICES MATRIX GRID SCALING
+   7. SERVICES GRID ARCHITECTURE
    ========================================================================== */
 .section {
     padding: 10rem 8% 6rem 8%;
@@ -314,7 +328,7 @@ nav {
 }
 
 /* ==========================================================================
-   8. PORTFOLIO CHROMATIC DISPLAY
+   8. PORTFOLIO CHROMATIC DISPLAY PLATFORM
    ========================================================================== */
 .portfolio-grid {
     display: grid;
@@ -334,7 +348,7 @@ nav {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    filter: grayscale(40%) brightness(75%);
+    filter: grayscale(15%) brightness(85%);
     transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -348,7 +362,7 @@ nav {
     display: flex;
     align-items: flex-end;
     padding: 3rem;
-    opacity: 0.85;
+    opacity: 0;
     transition: opacity 0.4s ease;
 }
 
@@ -374,7 +388,7 @@ nav {
 }
 
 /* ==========================================================================
-   9. BRANDING CONTACT MATRIX CARD
+   9. CONTACT FRAMEWORK
    ========================================================================== */
 .contact-card {
     background: var(--card-bg);
@@ -450,9 +464,8 @@ footer {
 }
 
 /* ==========================================================================
-   11. DIRECTIONAL TRANSITION PARAMETERS (POP-UP & POP-DOWN)
+   11. TRANSITION ANIMATION PARAMETERS
    ========================================================================== */
-/* Upward Reveal */
 .pop-up {
     opacity: 0;
     transform: translateY(50px) scale(0.97);
@@ -464,7 +477,6 @@ footer {
     transform: translateY(0) scale(1);
 }
 
-/* Downward Reveal */
 .pop-down {
     opacity: 0;
     transform: translateY(-50px) scale(0.97);
@@ -476,13 +488,12 @@ footer {
     transform: translateY(0) scale(1);
 }
 
-/* Specialized watermark handling for the scattered design tool graphics */
 .tool-icon.pop-up { opacity: 0; transform: translateY(40px) scale(0.9); }
 .tool-icon.pop-down { opacity: 0; transform: translateY(-40px) scale(0.9); }
 
 .tool-icon.pop-up.show,
 .tool-icon.pop-down.show {
-    opacity: 0.05; /* Keeps backdrops beautifully faint */
+    opacity: 0.05; 
     transform: translateY(0) scale(1);
 }
 
@@ -492,14 +503,15 @@ footer {
 }
 
 /* ==========================================================================
-   12. RESPONSIVE ARCHITECTURE MEDIA QUERY
+   12. RESPONSIVE COMPRESSION
    ========================================================================== */
 @media (max-width: 768px) {
     nav { padding: 1.2rem 5%; }
     .nav-links { display: none; } 
+    .brand-name { font-size: 0.9rem; letter-spacing: 1.5px; } 
     .hero h1 { font-size: 2.6rem; }
-    .section { padding: 6rem 5% 4rem 5%; }
     .portfolio-grid { grid-template-columns: 1fr; }
+    .section { padding: 6rem 5% 4rem 5%; }
     .contact-card { padding: 4rem 2rem; }
     .contact-card h2 { font-size: 2.1rem; }
     .whatsapp-float { bottom: 20px; right: 20px; width: 52px; height: 52px; font-size: 24px; }
